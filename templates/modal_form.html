@@ -1,0 +1,64 @@
+<div id="modal-wrapper">
+    <div class="modal fade show" id="modal-cliente" tabindex="-1" role="dialog" aria-labelledby="modal-title" aria-modal="true" style="display: block;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form class="c-form" c-type="html" c-remove-closest="#modal-wrapper"
+                    {% if action == 'edit' %}
+                        action="/clientes/{{ cliente.id }}/update"
+                        method="put"
+                        c-swap="#cliente-{{ cliente.id }}"
+                    {% elif action == 'delete' %}
+                        action="/clientes/{{ cliente.id }}/delete"
+                        method="delete"
+                        c-remove="#cliente-{{ cliente.id }}"
+                    {% else %}
+                        action="/clientes/"
+                        method="post"
+                        c-append="#lista-clientes"
+                    {% endif %}>
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modal-title">
+                        {% if action == 'edit' %}
+                            Atualizar o Cliente {{ cliente.nome if cliente else '' }}
+                        {% elif action == 'delete' %}
+                            Confirmação de Remoção
+                        {% else %}
+                            Adicionar Novo Cliente
+                        {% endif %}
+                        </h5>
+                        <button type="button" class="btn-close" c-remove-closest="#modal-wrapper" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {% if action == 'delete' %}
+                            <p class="alert alert-danger">Tem a certeza que pretende remover o cliente {{ cliente.nome if cliente else '' }}?</p>
+                        {% else %}
+                            <div class="mb-3">
+                                <label for="nome" class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="nome" name="nome" required value="{{ cliente.nome if cliente else '' }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required value="{{ cliente.email if cliente else '' }}">
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" c-remove-closest="#modal-wrapper">Cancelar</button>
+                        <button type="submit" class="btn {% if action == 'delete' %}btn-danger{% else %}btn-primary{% endif %}">
+                            {% if action == 'edit' %}
+                                Atualizar
+                            {% elif action == 'delete' %}
+                                Confirmar Remoção
+                            {% else %}
+                                Adicionar
+                            {% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+</div>

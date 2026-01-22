@@ -1,0 +1,9 @@
+<tr id="cliente-{{ cliente.id }}">
+    <th scope="row">{{ cliente.id }}</th>
+    <td>{{ cliente.nome }}</td>
+    <td>{{ cliente.email }}</td>
+    <td>
+    <button c-get="/clientes/{{ cliente.id }}/edit" c-target="#modais-container" class="btn btn-primary btn-sm">Editar</button>
+    <button c-get="/clientes/{{ cliente.id }}/delete" c-target="#modais-container" class="btn btn-danger btn-sm">Deletar</button>
+    </td>
+</tr>
