@@ -128,6 +128,13 @@ const $cruLoadRequests = () => {
             cruRequest(el, 'post')
         })
     })
+    $crus('[c-remove]:not(.c-form):not(.loaded)').forEach( (el) => {
+        el.classList.add('loaded')
+        el.addEventListener('click', (e) => {
+            const selector = el.getAttribute('c-remove')
+            selector.split(';').forEach(sel => $crus(sel).forEach(e => e.remove()))
+        })
+    })
     $crus('[c-remove-closest]:not(.c-form):not(.loaded)').forEach( (el) => {
         el.classList.add('loaded')
         el.addEventListener('click', (e) => {
@@ -173,7 +180,7 @@ const $cruLoadFormIntercept = () => {
             if (append) $cru(append).insertAdjacentHTML('beforeend', content)
             if (prepend) $cru(prepend).insertAdjacentHTML('afterbegin', content)
             if (target) $cru(target).innerHTML = content
-            if (remove) remove.split(' ').forEach(sel => $crus(sel).forEach(e => e.remove()))
+            if (remove) remove.split(';').forEach(sel => $crus(sel).forEach(e => e.remove()))
             if (removeClosest) form.closest(removeClosest).remove()
             if (reset) form.reset()
             if (reloadContainer) {
