@@ -128,7 +128,7 @@ const $cruLoadRequests = () => {
             cruRequest(el, 'post')
         })
     })
-    $crus('[c-remove-closest]:not(.loaded)').forEach( (el) => {
+    $crus('[c-remove-closest]:not(.c-form):not(.loaded)').forEach( (el) => {
         el.classList.add('loaded')
         el.addEventListener('click', (e) => {
             const selector = el.getAttribute('c-remove-closest')

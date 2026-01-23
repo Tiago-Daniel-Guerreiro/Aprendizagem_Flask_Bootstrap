@@ -30,7 +30,7 @@ def editar_cliente_form(id):
 
 @cliente_route.route('/<int:id>/update')
 def atualizar_cliente_form(id):
-    return render_template('form_cliente.html', action="update", cliente=get_cliente_by_id(id))
+    return render_template('modal_form.html', action="update", cliente=get_cliente_by_id(id))
 
 @cliente_route.route('/<int:id>/delete')
 def deletar_cliente_form(id):
